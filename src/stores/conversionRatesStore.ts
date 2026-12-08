@@ -1,21 +1,13 @@
 import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
 
-export const useCurrencyTypeStore = defineStore('currencyType', () => {
-  // Using a UID for :key-ing over in the CurrencyInput -- this is really only for if
-  // there's filtering of the available currencies inflight so that Vue can remove/add them cleanly.
-  // I was going to say "what if the currency code names aren't always unique? it seems like a naïve assumption"
-  // but I checked and ISO 4217 states that they're (supposed to be) unique, so that's nice.
-  const currencyOptions = ref([
-    { uid: 0, value: 'USD', symbol: '$' },
-    { uid: 1, value: 'EUR', symbol: '€' },
-    { uid: 2, value: 'GBP', symbol: '£' }
-  ])
+export const useConversionRatesStore = defineStore('conversionRates', () => {
+  const usdToBtc = ref({value: 0, lastUpdatedAt: undefined})
+  const usdToEth = ref({value: 0, lastUpdatedAt: undefined})
+  const eurToBtc = ref({value: 0, lastUpdatedAt: undefined})
+  const eurToEth = ref({value: 0, lastUpdatedAt: undefined})
+  const gbpToBtc = ref({value: 0, lastUpdatedAt: undefined})
+  const gbpToEth = ref({value: 0, lastUpdatedAt: undefined})
 
-  const locallyStoredSelection = localStorage.getItem('selectedCurrency')
-  // In a real-world situation the default selected currency may be something other than USD.
-  // I'm assuming this would be a user setting and/or (and more likely) an org-wide one
-  const selectedCurrency = ref(locallyStoredSelection || 'USD')
-
-  return { currencyOptions, selectedCurrency }
+  return { usdToBtc, usdToEth, eurToBtc, eurToEth, gbpToBtc, gbpToEth }
 })
