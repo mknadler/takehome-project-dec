@@ -8,7 +8,8 @@ export const useCurrencyTypeStore = defineStore('currencyType', () => {
     { uid: 2, value: 'GBP', symbol: '£' }
   ])
 
-  const selectedCurrency = ref('USD')
+  const locallyStoredSelection = localStorage.getItem('selectedCurrency')
+  const selectedCurrency = ref(locallyStoredSelection || 'USD')
 
   return { currencyOptions, selectedCurrency }
 })
