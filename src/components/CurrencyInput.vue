@@ -6,11 +6,12 @@
 
   const currencyTypeStore = useCurrencyTypeStore()
   const { currencyOptions, selectedCurrency } = storeToRefs(currencyTypeStore)
-
 </script>
 
 <template>
-  {{ selectedCurrency }}
+  Selected currency: {{ selectedCurrency }}
+  USD to ETH conversion: 
+
 
   <label class="currency-input">
     <span>Investable assets</span>

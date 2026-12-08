@@ -4,9 +4,12 @@
 
   import CurrencyInput from './CurrencyInput.vue'
   import { useCurrencyTypeStore } from '@/stores/currencyTypeStore' 
+  import { useRates } from '@/queries/rates';
 
   const currencyTypeStore = useCurrencyTypeStore()
+  const { rates, data, status, asyncStatus } = useRates()
 
+  /*
   const {
    state, data, error, status, asyncStatus
   } = useQuery({
@@ -20,16 +23,22 @@
       })
     } 
   })
+  */
 
   currencyTypeStore.$subscribe((mutation, state) => {
     if (mutation.events.newValue !== mutation.events.oldValue) {
       localStorage.setItem('selectedCurrency', mutation.events.newValue)
     }
   })
+
+
+  console.log("get check", data)
 </script>
 
 <template>
   Conversion Calc
+
+  Rates: {{ rates }}
 
   <div v-if="asyncStatus === 'loading'">Loading...</div>
   <div v-else-if="status === 'error'">Something went wrong</div>
