@@ -1,7 +1,7 @@
 <script setup lang="ts">
   defineProps<{}>()
   import CurrencyInput from './CurrencyInput.vue'
-  import { useCurrencyTypeStore } from '@/stores/currencyType'  
+  import { useCurrencyTypeStore } from '@/stores/currencyTypeStore'  
 
   const currencyTypeStore = useCurrencyTypeStore()
 

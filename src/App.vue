@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import ConversionCalc from './components/ConversionCalc.vue'
+  import ConversionCalc from './components/ConversionCalc.vue'
 </script>
 
 <template>
   <header>
-    <h1>Currency Converter</h1>
+    <h1>Investment Calculator</h1>
   </header>
 
   <main>
