@@ -1,29 +1,19 @@
 <script setup lang="ts">
   defineProps<{}>()
-  import { useQuery } from '@pinia/colada'
-
+  import { useQuery, useQueryCache } from '@pinia/colada'
+  import { storeToRefs } from 'pinia'
   import CurrencyInput from './CurrencyInput.vue'
   import { useCurrencyTypeStore } from '@/stores/currencyTypeStore' 
+  import { useConversionRatesStore } from '@/stores/conversionRatesStore' 
   import { useRates } from '@/queries/rates';
+  import { watch, ref } from 'vue'
 
   const currencyTypeStore = useCurrencyTypeStore()
-  const { rates, data, status, asyncStatus } = useRates()
+  const conversionRatesStore = useConversionRatesStore()
 
-  /*
-  const {
-   state, data, error, status, asyncStatus
-  } = useQuery({
-    key: ['currency-ratez'],
-    query: () => {
-      return fetch('https://api.coinbase.com/v2/exchange-rates?currency=USD')
-      .then((res) => {
-        const json = res.json();
-        console.log('json is', json);
-        return json;
-      })
-    } 
-  })
-  */
+  const { data, status, asyncStatus } = useRates()
+  const usdToEth = ref(0)
+  const updatedAt = ref(0)
 
   currencyTypeStore.$subscribe((mutation, state) => {
     if (mutation.events.newValue !== mutation.events.oldValue) {
@@ -31,18 +21,28 @@
     }
   })
 
-
-  console.log("get check", data)
+  watch(data, async(newData, oldData) => {
+    updatedAt.value = Date.now()
+    if (!oldData) {
+      usdToEth.value = newData.data.rates['ETH']
+    }
+    if (newData?.data.rates['ETH'] !== oldData?.data.rates['ETH']) {
+      usdToEth.value = newData.data.rates['ETH']
+    }
+  })
 </script>
 
 <template>
   Conversion Calc
 
-  Rates: {{ rates }}
+  {{ updatedAt }}
 
+  <!--
   <div v-if="asyncStatus === 'loading'">Loading...</div>
   <div v-else-if="status === 'error'">Something went wrong</div>
-  <div v-else-if="data">Fetched {{data.data.rates['ETH']}}</div>
+  -->
+
+  <div>usd to eth: {{usdToEth}}</div>
 
   <CurrencyInput></CurrencyInput>
 </template>

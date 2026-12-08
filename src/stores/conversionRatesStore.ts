@@ -1,13 +1,17 @@
 import { ref, computed } from 'vue'
-import { defineStore } from 'pinia'
+import { defineStore, storeToRefs } from 'pinia'
+import { useQuery } from '@pinia/colada'
+
+import { useRates } from '@/queries/rates'
 
 export const useConversionRatesStore = defineStore('conversionRates', () => {
-  const usdToBtc = ref({value: 0, lastUpdatedAt: undefined})
-  const usdToEth = ref({value: 0, lastUpdatedAt: undefined})
-  const eurToBtc = ref({value: 0, lastUpdatedAt: undefined})
-  const eurToEth = ref({value: 0, lastUpdatedAt: undefined})
-  const gbpToBtc = ref({value: 0, lastUpdatedAt: undefined})
-  const gbpToEth = ref({value: 0, lastUpdatedAt: undefined})
+  const usdToBtc = ref(0)
+  const usdToEth = ref(0)
+  const eurToBtc = ref(0)
+  const eurToEth = ref(0)
+  const gbpToBtc = ref(0)
+  const gbpToEth = ref(0)
+  const lastUpdatedAt = ref(0)
 
-  return { usdToBtc, usdToEth, eurToBtc, eurToEth, gbpToBtc, gbpToEth }
+  return { usdToBtc, usdToEth, eurToBtc, eurToEth, gbpToBtc, gbpToEth, lastUpdatedAt }
 })
