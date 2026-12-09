@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import ConversionCalc from './components/ConversionCalc.vue'
+  import TheConversionCalc from './components/TheConversionCalc.vue'
 </script>
 
 <template>
@@ -8,7 +8,7 @@
   </header>
 
   <main>
-    <ConversionCalc />
+    <TheConversionCalc />
   </main>
 </template>
 

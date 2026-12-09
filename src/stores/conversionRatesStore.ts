@@ -2,8 +2,6 @@ import { ref, computed } from 'vue'
 import { defineStore, storeToRefs } from 'pinia'
 import { useQuery } from '@pinia/colada'
 
-import { useRates } from '@/queries/rates'
-
 export const useConversionRatesStore = defineStore('conversionRates', () => {
   const usdToBtc = ref(0)
   const usdToEth = ref(0)
