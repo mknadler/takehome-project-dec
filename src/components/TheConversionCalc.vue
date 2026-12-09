@@ -30,6 +30,8 @@
     updatedAt: 0
   })
 
+  const btcSplit = ref(.70);
+
   const usdUpdatedAt = ref(0)
   const eurUpdatedAt = ref(0)
   const gbpUpdatedAt = ref(0)
@@ -66,7 +68,7 @@
     }
   })
 
-
+  // Figure out a way to factory these if possible, probably add a way to fallback to old rates if the last pull was bad
   watch(usdRateData, async(newData, oldData) => {
     usdUpdatedAt.value = Date.now()
     if (!oldData) {
@@ -131,8 +133,10 @@
 
   <h2>USD</h2>
   Updated at: {{usdUpdatedAtString}}<br/>
-  to ETH: {{usdToEth}}<br/>
-  to BTC: {{usdToBtc}}<br/>
+  to ETH: {{usdToEth}}, dollars per ETH: {{(1/usdToEth).toFixed(2)}}<br/> 
+  to BTC: {{usdToBtc}}, dollars per Btc: {{(1/usdToBtc).toFixed(2)}}<br/>
+
+  with 10k: {{(10000 * .7 * usdToBtc).toFixed(5)}} btc, {{(10000 * .3 * usdToEth).toFixed(5)}} eth 
 
   <h2>EUR</h2>
   Updated at: {{eurUpdatedAtString}}<br/>
