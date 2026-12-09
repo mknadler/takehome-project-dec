@@ -2,14 +2,16 @@
   defineProps<{}>()
   import { useQuery, useQueryCache } from '@pinia/colada'
   import { storeToRefs } from 'pinia'
-  import CurrencyInput from './CurrencyInput.vue'
+  import CurrencyPicker from './CurrencyPicker.vue'
   import { useCurrencyTypeStore } from '@/stores/currencyTypeStore' 
-  import { useConversionRatesStore } from '@/stores/conversionRatesStore' 
+  import { useConversionRatesStore } from '@/stores/conversionRatesStore'
+  import { useInvestableQuantityStore } from '@/stores/investableQuantityStore'  
   import { useUsdRateQuery, useEurRateQuery, useGbpRateQuery } from '@/queries/rates';
   import { watch, ref, computed } from 'vue'
 
   const currencyTypeStore = useCurrencyTypeStore()
   const conversionRatesStore = useConversionRatesStore()
+  const investableQuantityStore = useInvestableQuantityStore()
 
   const { data: usdRateData, status: usdRateStatus, asyncStatus: usdAsyncStatus } = useUsdRateQuery()
   const { data: eurRateData, status: eurRateStatus, asyncStatus: eurAsyncStatus } = useEurRateQuery()
@@ -63,8 +65,14 @@
   })
 
   currencyTypeStore.$subscribe((mutation, state) => {
+    // This is currently resetting if we add a new currency to the list, make it more focused
     if (mutation.events.newValue !== mutation.events.oldValue) {
       localStorage.setItem('selectedCurrency', mutation.events.newValue)
+    }
+  })
+  investableQuantityStore.$subscribe((mutation, state) => {
+    if (mutation.events.newValue !== mutation.events.oldValue) {
+      localStorage.setItem('investableQuantity', mutation.events.newValue)
     }
   })
 
@@ -116,6 +124,8 @@
       console.log("changed gbp to btc", );
     }
   })
+
+  const { amount } = storeToRefs(investableQuantityStore)
 </script>
 
 <template>
@@ -136,7 +146,7 @@
   to ETH: {{usdToEth}}, dollars per ETH: {{(1/usdToEth).toFixed(2)}}<br/> 
   to BTC: {{usdToBtc}}, dollars per Btc: {{(1/usdToBtc).toFixed(2)}}<br/>
 
-  with 10k: {{(10000 * .7 * usdToBtc).toFixed(5)}} btc, {{(10000 * .3 * usdToEth).toFixed(5)}} eth 
+  with {{amount}}: {{(amount * .7 * usdToBtc).toFixed(5)}} btc, {{(amount * .3 * usdToEth).toFixed(5)}} eth 
 
   <h2>EUR</h2>
   Updated at: {{eurUpdatedAtString}}<br/>
@@ -148,8 +158,8 @@
   to ETH: {{gbpToEth}}<br/>
   to BTC: {{gbpToBtc}}<br/>
 
-
-  <CurrencyInput></CurrencyInput>
+  amt: {{ amount }}
+  <CurrencyPicker></CurrencyPicker>
 </template>
 
 <style scoped></style>
