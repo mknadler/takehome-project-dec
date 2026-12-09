@@ -2,7 +2,7 @@ import { defineQuery, useQuery } from '@pinia/colada'
 import { ref } from 'vue'
 
 
-// These all could/should be combined via defineQueryOptions
+// These all could/should be combined via 
 export const useUsdRateQuery = defineQuery(() => {
   const { state, ...rest } = useQuery({
     key: ['usd-rates'],

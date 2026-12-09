@@ -45,8 +45,7 @@
 </script>
 
 <template>
-  Selected currency: {{ selectedCurrency }}
-  <label class="currency-input">
+  <label class="form-field form-field--labelled">
     <span>Investable assets</span>
     <input 
       type="text"
@@ -60,7 +59,11 @@
 
 <style scoped>
   .currency-input {
-    display: block;
+    display: flex;
     margin: 1rem 0;
+    flex-direction: column;
+  }
+  input {
+  	height: var(--input-height);
   }
 </style>
