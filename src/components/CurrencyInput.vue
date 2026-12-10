@@ -9,12 +9,10 @@
   const { currencyOptions, selectedCurrency } = storeToRefs(currencyTypeStore)
   const { amount } = storeToRefs(investableQuantityStore)
 
-
   const displayedAmount = computed(() => {
   	// For the purposes of this takehome I'm leaving this as en-US but in the real world I'd add some check for locale and/or expect currency display style to be a user profile sort of setting. I did check that it works with other currencies.
   	return new Intl.NumberFormat("en-US", { currency: selectedCurrency.value}).format(+amount.value)
   })
-
 
   // This is the single part of the project that has the most bugs that I'm aware of;
   // mostly around edge case handling that I simply don't have the time on this takehome to address
