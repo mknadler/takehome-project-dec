@@ -84,7 +84,7 @@
   }
   watch(usdRateData, async(newData, oldData) => {
     if (usdError.value) {
-      let cachedData = queryCache.get(['usd-rates']).state.value.data;
+      let cachedData = queryCache.get(['usd-rates'])?.state.value.data;
       updateLocalRatesState('usd', cachedData, oldData)
     } else {
       updateLocalRatesState('usd', newData, oldData);
@@ -92,7 +92,7 @@
   })
   watch(eurRateData, async(newData, oldData) => {
     if (eurError.value) {
-      let cachedData = queryCache.get(['eur-rates']).state.value.data;
+      let cachedData = queryCache?.get(['eur-rates'])?.state.value.data;
       updateLocalRatesState('eur', cachedData, oldData)
     } else {
       updateLocalRatesState('eur', newData, oldData);
@@ -100,8 +100,10 @@
   })
   watch(gbpRateData, async(newData, oldData) => {
     if (gbpError.value) {
-      let cachedData = queryCache.get(['gbp-rates']).state.value.data;
-      updateLocalRatesState('gbp', cachedData, oldData)
+      let cachedData = queryCache?.get(['gbp-rates'])?.state.value.data;
+      if (cachedData) {
+        updateLocalRatesState('gbp', cachedData, oldData)
+      }
     } else {
       updateLocalRatesState('gbp', newData, oldData);
     }
@@ -135,7 +137,7 @@
     return usdLoaded && eurLoaded && gbpLoaded;
   })
   const showErrors = ref(false);
-  let delayTimer;
+  let delayTimer: ReturnType<typeof setTimeout>;
   onMounted(() => {
     delayTimer = setTimeout(() => { showErrors.value = true }, 1000)
   })

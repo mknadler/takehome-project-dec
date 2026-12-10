@@ -6,17 +6,30 @@
 	const { ratio } = storeToRefs(investmentRatioStore);
 
 	const handleChangeBtc = (e: InputEvent) => {
-		ratio.value = +(e.target as HTMLInputElement)?.value;
+		let eventTarget = (e.target as HTMLInputElement);
+		if (!eventTarget) return;
+		let val = +(eventTarget.value)
+		if (eventTarget.value > 100) val = 100
+		if (eventTarget.value < 0) val = 0
+		ratio.value = val;
 	}
 	const handleChangeEth = (e: InputEvent) => {
-		ratio.value = 100 - +(e.target as HTMLInputElement)?.value;
+		let eventTarget = (e.target as HTMLInputElement);
+		if (!eventTarget) return;
+		let val = +(eventTarget.value)
+		if (eventTarget.value > 100) val = 100
+		if (eventTarget.value < 0) val = 0
+		ratio.value = 100 - val;
+	}
+	const handleNumberType = (e: InputEvent) => {
+		console.log("etype")
 	}
 	const handleChangeSlider = (e: InputEvent) => {
 		ratio.value = 100 - +(e.target as HTMLInputElement)?.value;
 	}
 	const handlePercentAttemptedChange = (e: InputEvent) => {
 		if (!e.data) { return; }
-		if (!Number.isInteger(+e.data) || +e.data < 0 || +e.data > 100) {
+		if (!Number.isInteger(+e.data)) {
 			e.preventDefault();
 		}
 	}
@@ -26,11 +39,25 @@
 	<div class="investment-slider-group">
 		<div class="investment-slider-group__numbers">
 			<label>
-				<input type="number" v-bind:value="ratio" @beforeinput="handlePercentAttemptedChange" @input="handleChangeBtc" min="0" max="100" />
+				<input 
+					type="number" 
+					v-bind:value="ratio"
+					@beforeinput="handlePercentAttemptedChange"
+					@input="handleChangeBtc"
+					min="0" 
+					max="100" 
+				/>
 				<span>% as BTC</span>
 			</label>
 			<label>
-				<input type="number" v-bind:value="100 - ratio" @beforeinput="handlePercentAttemptedChange" @input="handleChangeEth" min="0" max="100" />
+				<input 
+					type="number"
+					v-bind:value="100 - ratio"
+					@beforeinput="handlePercentAttemptedChange"
+					@input="handleChangeEth"
+					min="0"
+					max="100" 
+				/>
 				<span>% as ETH</span>
 			</label>
 		</div>
