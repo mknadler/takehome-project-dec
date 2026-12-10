@@ -5,16 +5,16 @@
 	const investmentRatioStore = useInvestmentRatioStore();
 	const { ratio } = storeToRefs(investmentRatioStore);
 
-	const handleChangeBtc = (e) => {
-		ratio.value = +e.target.value;
+	const handleChangeBtc = (e: InputEvent) => {
+		ratio.value = +(e.target as HTMLInputElement)?.value;
 	}
-	const handleChangeEth = (e) => {
-		ratio.value = 100 - +e.target.value;
+	const handleChangeEth = (e: InputEvent) => {
+		ratio.value = 100 - +(e.target as HTMLInputElement)?.value;
 	}
-	const handleChangeSlider = (e) => {
-		ratio.value = 100 - +e.target.value;
+	const handleChangeSlider = (e: InputEvent) => {
+		ratio.value = 100 - +(e.target as HTMLInputElement)?.value;
 	}
-	const handlePercentAttemptedChange = (e) => {
+	const handlePercentAttemptedChange = (e: InputEvent) => {
 		if (!e.data) { return; }
 		if (!Number.isInteger(+e.data) || +e.data < 0 || +e.data > 100) {
 			e.preventDefault();

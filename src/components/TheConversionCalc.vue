@@ -28,9 +28,19 @@
   const { data: eurRateData, status: eurRateStatus, asyncStatus: eurAsyncStatus } = useEurRateQuery()
   const { data: gbpRateData, status: gbpRateStatus, asyncStatus: gbpAsyncStatus } = useGbpRateQuery()
   const queryCache = useQueryCache()
-
+  
+  interface Rate {
+    updatedAt: number;
+    toEth: number;
+    toBtc: number;
+  }
+  interface Rates {
+    usd: Rate;
+    eur: Rate;
+    gbp: Rate;
+  }
   // Holder for the data coming in from the Coinbase API
-  const rates = ref({
+  const rates = ref<Rates>({
     usd: {
       updatedAt: 0,
       toEth: 0,
@@ -58,7 +68,7 @@
   })
 
   // Update local state holder when the query cache updates
-  const updateLocalRatesState = (currencyKey: string, newData: object, oldData: object | undefined) => {
+  const updateLocalRatesState = (currencyKey: keyof Rates, newData: any, oldData: any) => {
     rates.value[currencyKey].updatedAt = Date.now()
     if (!oldData) {
       rates.value[currencyKey].toEth = newData.data.rates['ETH'];
@@ -83,24 +93,22 @@
 
 
   // Persist selected currency, selected assets, and selected ratio to localstorage
+
+  // I believe this irst one is possibly currently resetting if we add a new currency to the list, 
+  // a good future improvement would be accounting for that in the event that we
+  // added, say, yen. That may have only been an issue in the previous version of this bit of code which
+  // was using Pinia's mutation.events.
   currencyTypeStore.$subscribe((mutation, state) => {
-    // I believe this is currently resetting if we add a new currency to the list, 
-    // a good future improvement would be accounting for that in the event that we
-    // added, say, yen
-    if (mutation.events.newValue !== mutation.events.oldValue) {
-      localStorage.setItem('selectedCurrency', mutation.events.newValue)
-    }
+    localStorage.setItem('selectedCurrency', state.selectedCurrency)
   })
   investableQuantityStore.$subscribe((mutation, state) => {
-    if (mutation.events.newValue !== mutation.events.oldValue) {
-      localStorage.setItem('investableQuantity', mutation.events.newValue)
-    }
+    localStorage.setItem('investableQuantity', String(state.amount))
   })
   investmentRatioStore.$subscribe((mutation, state) => {
-    if (mutation.events.newValue !== mutation.events.oldValue) {
-      localStorage.setItem('investmentRatio', mutation.events.newValue)
-    }
+    localStorage.setItem('investmentRatio', String(state.ratio))
   })
+
+  const currencyKey = selectedCurrency.value.toLowerCase() as keyof Rates;
 </script>
 
 <template>
@@ -109,11 +117,11 @@
   <InvestmentSlider></InvestmentSlider>
   <h2>How much you should spend on what</h2>
   <CalculationResults 
-    :toBtc="rates[selectedCurrency.toLowerCase()].toBtc"
-    :toEth="rates[selectedCurrency.toLowerCase()].toEth"
+    :toBtc="+rates[currencyKey].toBtc"
+    :toEth="+rates[currencyKey].toEth"
     :selectedCurrency="selectedCurrency"
-    :ratio="ratio"
-    :amount="amount">
+    :ratio="+ratio"
+    :amount="+amount">
   </CalculationResults>
 
   {{rates.usd.updatedAt}}

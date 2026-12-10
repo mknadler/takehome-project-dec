@@ -2,11 +2,11 @@
   import { defineProps } from 'vue'
   
   const props = defineProps<{
-	  toBtc: Number,
-	  toEth: Number,
-	  selectedCurrency: Number,
-	  ratio: Number,
-	  amount: Number
+	  toBtc: number,
+	  toEth: number,
+	  selectedCurrency: String,
+	  ratio: number,
+	  amount: number
 	}>()
 </script>
 

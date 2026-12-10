@@ -12,7 +12,7 @@
 
   const displayedAmount = computed(() => {
   	// For the purposes of this takehome I'm leaving this as en-US but in the real world I'd add some check for locale and/or expect currency display style to be a user profile sort of setting. I did check that it works with other currencies.
-  	return new Intl.NumberFormat("en-US", { currency: selectedCurrency.value}).format(amount.value)
+  	return new Intl.NumberFormat("en-US", { currency: selectedCurrency.value}).format(+amount.value)
   })
 
 
@@ -21,31 +21,32 @@
   // It mostly handles cents well, but can get snagged on some complexities of non-US formatting that
   // I imagine in the real world are best served by having, as mentioned with displayedAmount, some sort of
   // reckoning as a user setting about how you want to display currency-related numbers.
-  const handleValueChange = (e) => {
-    let initialValue = e.srcElement.value;
+  const handleValueChange = (e: KeyboardEvent | FocusEvent) => {
+  	const target = e.target as HTMLInputElement;
+    let initialValue = target.value;
     let centsDivisor = 1;
     // Check for decimals or commas (e.g. cents, eurocents, anglocents (aka pence))
-    if (initialValue.length >= 4 && initialValue.at(-3).match(/[\.,]/)) {
+    if (initialValue.length >= 4 && initialValue.at(-3)?.match(/[\.,]/)) {
     	centsDivisor = 100;
     }
     // Catch "I have 50.000,5 dollars", too
-    if (initialValue.length >= 3 && initialValue.at(-2).match(/[\.,]/)) {
+    if (initialValue.length >= 3 && initialValue.at(-2)?.match(/[\.,]/)) {
     	centsDivisor = 10;
     }
-    let parsedVal = initialValue.replace(/\D/g, '');
-    parsedVal = +parsedVal / centsDivisor;
-    amount.value = parsedVal;
+    let parsedVal: any = initialValue.replace(/\D/g, '');
+    parsedVal = parsedVal / centsDivisor;
+    amount.value = +parsedVal;
   }
 
   // Disallow users from claiming they have 1a23čkę dollars
-  const handleValueAttemptedChange = (e) => {
-    if (!e.data) { return; }
+  const handleValueAttemptedChange = (e: InputEvent) => {
+    if (e instanceof InputEvent && !e.data) { return; }
 
     const digits = /\d/;
     // euro number format can be like `1 500,45` or `1.500,45` or a few others probably
     const allowedSeparators = /[\., ]/
 
-    if (!e.data.match(digits) && !e.data.match(allowedSeparators)) { 
+    if (!e.data?.match(digits) && !e.data?.match(allowedSeparators)) { 
       e.preventDefault(); 
     }
   }
