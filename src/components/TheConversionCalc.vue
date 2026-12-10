@@ -11,6 +11,9 @@
   // Components
   import InvestableInputGroup from '@/components/InvestableInputGroup.vue'
   import InvestmentSlider from '@/components/InvestmentSlider.vue'
+  import CalculationResults from '@/components/CalculationResults.vue'
+  // Utils
+  import { formatDatetimeForDisplay } from '@/utils/formatDatetimeForDisplay'
 
   // Store initialization
   const currencyTypeStore = useCurrencyTypeStore()
@@ -26,49 +29,64 @@
   const { data: gbpRateData, status: gbpRateStatus, asyncStatus: gbpAsyncStatus } = useGbpRateQuery()
   const queryCache = useQueryCache()
 
-  // Data storage for what we actually want to render as far as rates go
-  const usdToEth = ref(0)
-  const usdToBtc = ref(0)
-  const eurToEth = ref(0)
-  const eurToBtc = ref(0)
-  const gbpToEth = ref(0)
-  const gbpToBtc = ref(0)
-  const usdUpdatedAt = ref(0)
-  const eurUpdatedAt = ref(0)
-  const gbpUpdatedAt = ref(0)
-
-  const usdUpdatedForDisplay = computed(() => {
-    if (usdUpdatedAt && usdUpdatedAt !== 0) {
-      return new Intl.DateTimeFormat("en-US", {
-        dateStyle: "full",
-        timeStyle: "long",
-      }).format(usdUpdatedAt.value)
+  // Holder for the data coming in from the Coinbase API
+  const rates = ref({
+    usd: {
+      updatedAt: 0,
+      toEth: 0,
+      toBtc: 0
+    },
+    eur: {
+      updatedAt: 0,
+      toEth: 0,
+      toBtc: 0
+    },
+    gbp: {
+      updatedAt: 0,
+      toEth: 0,
+      toBtc: 0
     }
+  })
+  const usdUpdatedForDisplay = computed(() => {
+    return formatDatetimeForDisplay(rates.value.usd.updatedAt)
   })
   const eurUpdatedForDisplay = computed(() => {
-    if (eurUpdatedAt && eurUpdatedAt !== 0) {
-      return new Intl.DateTimeFormat("en-US", {
-        dateStyle: "full",
-        timeStyle: "long",
-      }).format(eurUpdatedAt.value)
-    }
+    return formatDatetimeForDisplay(rates.value.usd.updatedAt)
   })
   const gbpUpdatedForDisplay = computed(() => {
-    if (gbpUpdatedAt && gbpUpdatedAt !== 0) {
-      return new Intl.DateTimeFormat("en-US", {
-        dateStyle: "full",
-        timeStyle: "long",
-      }).format(gbpUpdatedAt.value)
-    }
-  })
-  // Dedupe this
-  const displayedAmount = computed(() => {
-    // For the purposes of this takehome I'm leaving this as en-US but in the real world I'd add some check for locale and/or expect currency display style to be a user profile sort of setting. I did check that it works with other currencies.
-    return new Intl.NumberFormat("en-US", { style: "currency", currency: selectedCurrency.value}).format(amount.value)
+    return formatDatetimeForDisplay(rates.value.usd.updatedAt)
   })
 
+  // Update local state holder when the query cache updates
+  const updateLocalRatesState = (currencyKey: string, newData: object, oldData: object | undefined) => {
+    rates.value[currencyKey].updatedAt = Date.now()
+    if (!oldData) {
+      rates.value[currencyKey].toEth = newData.data.rates['ETH'];
+      rates.value[currencyKey].toBtc = newData.data.rates['BTC'];
+    }
+    if (newData?.data.rates['ETH'] !== oldData?.data.rates['ETH']) {
+      rates.value[currencyKey].toEth = newData.data.rates['ETH'];
+    }
+    if (newData?.data.rates['BTC'] !== oldData?.data.rates['BTC']) {
+      rates.value[currencyKey].toBtc = newData.data.rates['BTC'];
+    }
+  }
+  watch(usdRateData, async(newData, oldData) => {
+    updateLocalRatesState('usd', newData, oldData);
+  })
+  watch(eurRateData, async(newData, oldData) => {
+    updateLocalRatesState('eur', newData, oldData);
+  })
+  watch(gbpRateData, async(newData, oldData) => {
+    updateLocalRatesState('gbp', newData, oldData);
+  })
+
+
+  // Persist selected currency, selected assets, and selected ratio to localstorage
   currencyTypeStore.$subscribe((mutation, state) => {
-    // This is currently resetting if we add a new currency to the list, make it more focused on a future pass
+    // I believe this is currently resetting if we add a new currency to the list, 
+    // a good future improvement would be accounting for that in the event that we
+    // added, say, yen
     if (mutation.events.newValue !== mutation.events.oldValue) {
       localStorage.setItem('selectedCurrency', mutation.events.newValue)
     }
@@ -78,47 +96,9 @@
       localStorage.setItem('investableQuantity', mutation.events.newValue)
     }
   })
-
-  // Figure out a way to factory these if possible, probably add a way to fallback to old rates if the last pull was bad
-  watch(usdRateData, async(newData, oldData) => {
-    usdUpdatedAt.value = Date.now()
-    if (!oldData) {
-      usdToEth.value = newData.data.rates['ETH']
-      usdToBtc.value = newData.data.rates['BTC']
-    }
-    if (newData?.data.rates['ETH'] !== oldData?.data.rates['ETH']) {
-      usdToEth.value = newData.data.rates['ETH']
-    }
-    if (newData?.data.rates['BTC'] !== oldData?.data.rates['BTC']) {
-      usdToBtc.value = newData.data.rates['BTC']
-    }
-  })
-
-  watch(eurRateData, async(newData, oldData) => {
-    eurUpdatedAt.value = Date.now()
-    if (!oldData) {
-      eurToEth.value = newData.data.rates['ETH']
-      eurToBtc.value = newData.data.rates['BTC']
-    }
-    if (newData?.data.rates['ETH'] !== oldData?.data.rates['ETH']) {
-      eurToEth.value = newData.data.rates['ETH']
-    }
-    if (newData?.data.rates['BTC'] !== oldData?.data.rates['BTC']) {
-      eurToBtc.value = newData.data.rates['BTC']
-    }
-  })
-
-  watch(gbpRateData, async(newData, oldData) => {
-    gbpUpdatedAt.value = Date.now()
-    if (!oldData) {
-      gbpToEth.value = newData.data.rates['ETH']
-      gbpToBtc.value = newData.data.rates['BTC']
-    }
-    if (newData?.data.rates['ETH'] !== oldData?.data.rates['ETH']) {
-      gbpToEth.value = newData.data.rates['ETH']
-    }
-    if (newData?.data.rates['BTC'] !== oldData?.data.rates['BTC']) {
-      gbpToBtc.value = newData.data.rates['BTC']
+  investmentRatioStore.$subscribe((mutation, state) => {
+    if (mutation.events.newValue !== mutation.events.oldValue) {
+      localStorage.setItem('investmentRatio', mutation.events.newValue)
     }
   })
 </script>
@@ -127,32 +107,26 @@
   <h2>What do you want to invest?</h2>
   <InvestableInputGroup></InvestableInputGroup>
   <InvestmentSlider></InvestmentSlider>
-      to ETH: {{usdToEth}}, dollars per ETH: {{(1/usdToEth).toFixed(2)}}<br/> 
-    to BTC: {{usdToBtc}}, dollars per Btc: {{(1/usdToBtc).toFixed(2)}}<br/>
+  <h2>How much you should spend on what</h2>
+  <CalculationResults 
+    :toBtc="rates[selectedCurrency.toLowerCase()].toBtc"
+    :toEth="rates[selectedCurrency.toLowerCase()].toEth"
+    :selectedCurrency="selectedCurrency"
+    :ratio="ratio"
+    :amount="amount">
+  </CalculationResults>
 
-    with {{displayedAmount}}: {{(amount * ratio/100 * usdToBtc).toFixed(5)}} btc, {{(amount * (100-ratio)/100 * usdToEth).toFixed(5)}} eth
-    <div v-if="selectedCurrency === 'USD'">
-      {{(amount * ratio/100 * usdToBtc).toFixed(4)}} btc, 
-      {{(amount * (100-ratio)/100 * usdToEth).toFixed(4)}} eth
-    </div>
-    <div v-else-if="selectedCurrency === 'EUR'">
-      {{(amount * ratio/100 * eurToBtc).toFixed(4)}} btc, 
-      {{(amount * (100-ratio)/100 * eurToEth).toFixed(4)}} eth
-    </div>
-    <div v-else-if="selectedCurrency === 'GBP'">
-      {{(amount * ratio/100 * gbpToBtc).toFixed(4)}} btc, 
-      {{(amount * (100-ratio)/100 * gbpToEth).toFixed(4)}} eth
-    </div>
+  {{rates.usd.updatedAt}}
 
-    <div v-if="selectedCurrency === 'USD'">
-      Last updated at: {{ usdUpdatedForDisplay }}
-    </div>
-    <div v-else-if="selectedCurrency === 'EUR'">
-      Last updated at: {{ eurUpdatedForDisplay }}
-    </div>
-    <div v-else-if="selectedCurrency === 'GBP'">
-      Last updated at: {{ gbpUpdatedForDisplay }}
-    </div>
+  <div v-if="selectedCurrency === 'USD'">
+    Last updated at: {{ usdUpdatedForDisplay }}
+  </div>
+  <div v-else-if="selectedCurrency === 'EUR'">
+    Last updated at: {{ eurUpdatedForDisplay }}
+  </div>
+  <div v-else-if="selectedCurrency === 'GBP'">
+    Last updated at: {{ gbpUpdatedForDisplay }}
+  </div>
 </template>
 
 <style scoped></style>

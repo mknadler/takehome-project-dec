@@ -9,7 +9,6 @@
   const { currencyOptions, selectedCurrency } = storeToRefs(currencyTypeStore)
   const { amount } = storeToRefs(investableQuantityStore)
 
-  console.log("Selected currency", selectedCurrency.value)
 
   const displayedAmount = computed(() => {
   	// For the purposes of this takehome I'm leaving this as en-US but in the real world I'd add some check for locale and/or expect currency display style to be a user profile sort of setting. I did check that it works with other currencies.
