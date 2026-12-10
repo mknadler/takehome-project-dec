@@ -108,7 +108,9 @@
     localStorage.setItem('investmentRatio', String(state.ratio))
   })
 
-  const currencyKey = selectedCurrency.value.toLowerCase() as keyof Rates;
+  const currencyKey = computed(() => {
+    return selectedCurrency.value.toLowerCase() as keyof Rates;
+  })
 </script>
 
 <template>
@@ -124,17 +126,22 @@
     :amount="+amount">
   </CalculationResults>
 
-  {{rates.usd.updatedAt}}
-
-  <div v-if="selectedCurrency === 'USD'">
-    Last updated at: {{ usdUpdatedForDisplay }}
+  <div v-if="selectedCurrency === 'USD'" class="update-time">
+    Exchange rates last updated on {{ usdUpdatedForDisplay }}
   </div>
-  <div v-else-if="selectedCurrency === 'EUR'">
-    Last updated at: {{ eurUpdatedForDisplay }}
+  <div v-else-if="selectedCurrency === 'EUR'" class="update-time">
+    Exchange rates last updated on {{ eurUpdatedForDisplay }}
   </div>
-  <div v-else-if="selectedCurrency === 'GBP'">
-    Last updated at: {{ gbpUpdatedForDisplay }}
+  <div v-else-if="selectedCurrency === 'GBP'" class="update-time">
+    Exchange rates last updated on {{ gbpUpdatedForDisplay }}
   </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+  .update-time {
+    font-size: 14px;
+    margin-top: 2rem;
+    text-align: right;
+    opacity: .75;
+  }
+</style>

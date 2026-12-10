@@ -22,16 +22,16 @@
 	}
 </script>
 <template>
-	<h2>How do you want to split your investment?</h2>
+	<h2>How much in Bitcoin, how much in Ether?</h2>
 	<div class="investment-slider-group">
 		<div class="investment-slider-group__numbers">
 			<label>
 				<input type="number" v-bind:value="ratio" @beforeinput="handlePercentAttemptedChange" @input="handleChangeBtc" min="0" max="100" />
-				<span>% BTC</span>
+				<span>% as BTC</span>
 			</label>
 			<label>
 				<input type="number" v-bind:value="100 - ratio" @beforeinput="handlePercentAttemptedChange" @input="handleChangeEth" min="0" max="100" />
-				<span>% ETH</span>
+				<span>% as ETH</span>
 			</label>
 		</div>
 		<div class="investment-slider-group__range">
@@ -46,6 +46,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: 1rem;
+		margin-bottom: 2rem;
 	}
 
 	.investment-slider-group__range {
@@ -83,13 +84,11 @@
 		inline-size: 100%;
 		block-size: 2rem;
 		cursor: pointer;
+		-webkit-appearance: none;
 	}
 	input[type="range"]:focus-visible {
 		outline: 4px solid orange;
 		outline-offset: 4px;
-	}
-	input[type="range"] {
-		-webkit-appearance: none;
 	}
 
 	/* Webkit styles */
@@ -119,7 +118,7 @@
 	/* FF styles */
 	input[type=range]::-moz-range-track {
 	  -webkit-appearance: none;
-	  height: 3rem;
+	  height: 2rem;
 	  border-radius: 0.75rem;
 	  background: var(--color-input-bg);
 	  z-index: 2;
@@ -127,15 +126,23 @@
 
 	input[type=range]::-moz-range-thumb {
 	  -webkit-appearance: none;
-	  height: 3rem;
-	  width: 3rem;
-	  border-radius: 0.75rem;
+	  height: 2rem;
+	  width: 2rem;
+	  border-radius: 8px;
 	  background: var(--color-accent-2);
 	  cursor: pointer;
-	  margin-top: -14px; 
+	  margin-top: -.25rem;
+	  z-index: 3;
 	}
 
-	/* MS styles */
+	input[type=range]:hover::-moz-range-thumb,
+	input[type=range]:focus::-moz-range-thumb {
+		z-index: 3;
+	}
+
+	input[type=range]
+
+	/* IE styles */
 	input[type=range]::-ms-track {
 	  -webkit-appearance: none;
 	  height: 3rem;
