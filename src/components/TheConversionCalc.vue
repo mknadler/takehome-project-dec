@@ -82,6 +82,7 @@
       rates.value[currencyKey].toBtc = newData.data.rates['BTC'];
     }
   }
+  // Would be nice for these to be consolidated
   watch(usdRateData, async(newData, oldData) => {
     if (usdError.value) {
       let cachedData = queryCache.get(['usd-rates'])?.state.value.data;

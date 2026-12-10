@@ -4,8 +4,9 @@ import { defineStore } from 'pinia'
 export const useCurrencyTypeStore = defineStore('currencyType', () => {
   // Using a UID for :key-ing over in the CurrencyInput -- this is really only for if
   // there's filtering of the available currencies inflight so that Vue can remove/add them cleanly.
-  // I was going to say "what if the currency code names aren't always unique? it seems like a naïve assumption"
+  // Also, I was going to say "what if the currency code names aren't always unique? it seems like a naïve assumption",
   // but I checked and ISO 4217 states that they're (supposed to be) unique, so that's nice.
+  // In an ideal world these would still be more strictly typed and in a config somewhere.
   const currencyOptions = ref([
     { uid: 0, value: 'USD', symbol: '$' },
     { uid: 1, value: 'EUR', symbol: '€' },

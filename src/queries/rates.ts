@@ -46,7 +46,7 @@ export const rateQuery = defineQueryOptions(
       })
     },
     autoRefetch: () => {
-      return 3_000
+      return 5_000
     } 
   })
 )
