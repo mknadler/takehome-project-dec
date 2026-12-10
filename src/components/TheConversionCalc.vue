@@ -19,14 +19,14 @@
   const currencyTypeStore = useCurrencyTypeStore()
   const investableQuantityStore = useInvestableQuantityStore()
   const investmentRatioStore = useInvestmentRatioStore();
-  const { currencyOptions, selectedCurrency } = storeToRefs(currencyTypeStore)
+  const { selectedCurrency } = storeToRefs(currencyTypeStore)
   const { amount } = storeToRefs(investableQuantityStore)
   const { ratio } = storeToRefs(investmentRatioStore);
 
   // Queries. A good improvement here would be adding some initial or fallback data, maybe.
-  const { data: usdRateData, status: usdRateStatus, asyncStatus: usdAsyncStatus, error: usdError } = useQuery(() => rateQuery({ currency: 'usd' }));
-  const { data: eurRateData, status: eurRateStatus, asyncStatus: eurAsyncStatus, error: eurError } = useQuery(() => rateQuery({ currency: 'eur' }));
-  const { data: gbpRateData, status: gbpRateStatus, asyncStatus: gbpAsyncStatus, error: gbpError } = useQuery(() => rateQuery({ currency: 'gbp' }));
+  const { data: usdRateData, error: usdError } = useQuery(() => rateQuery({ currency: 'usd' }));
+  const { data: eurRateData, error: eurError } = useQuery(() => rateQuery({ currency: 'eur' }));
+  const { data: gbpRateData, error: gbpError } = useQuery(() => rateQuery({ currency: 'gbp' }));
   const queryCache = useQueryCache()
 
   
@@ -85,7 +85,7 @@
   // Would be nice for these to be consolidated
   watch(usdRateData, async(newData, oldData) => {
     if (usdError.value) {
-      let cachedData = queryCache.get(['usd-rates'])?.state.value.data;
+      const cachedData = queryCache.get(['usd-rates'])?.state.value.data;
       updateLocalRatesState('usd', cachedData, oldData)
     } else {
       updateLocalRatesState('usd', newData, oldData);
@@ -93,7 +93,7 @@
   })
   watch(eurRateData, async(newData, oldData) => {
     if (eurError.value) {
-      let cachedData = queryCache?.get(['eur-rates'])?.state.value.data;
+      const cachedData = queryCache?.get(['eur-rates'])?.state.value.data;
       updateLocalRatesState('eur', cachedData, oldData)
     } else {
       updateLocalRatesState('eur', newData, oldData);
@@ -101,7 +101,7 @@
   })
   watch(gbpRateData, async(newData, oldData) => {
     if (gbpError.value) {
-      let cachedData = queryCache?.get(['gbp-rates'])?.state.value.data;
+      const cachedData = queryCache?.get(['gbp-rates'])?.state.value.data;
       if (cachedData) {
         updateLocalRatesState('gbp', cachedData, oldData)
       }
@@ -132,9 +132,9 @@
 
   // Error handling and such
   const allDataReady = computed(() => {
-    let usdLoaded = rates.value.usd.updatedAt && rates.value.usd.toBtc && rates.value.usd.toEth;
-    let eurLoaded = rates.value.eur.updatedAt && rates.value.eur.toBtc && rates.value.eur.toEth;
-    let gbpLoaded = rates.value.gbp.updatedAt && rates.value.gbp.toBtc && rates.value.gbp.toEth;
+    const usdLoaded = rates.value.usd.updatedAt && rates.value.usd.toBtc && rates.value.usd.toEth;
+    const eurLoaded = rates.value.eur.updatedAt && rates.value.eur.toBtc && rates.value.eur.toEth;
+    const gbpLoaded = rates.value.gbp.updatedAt && rates.value.gbp.toBtc && rates.value.gbp.toEth;
     return usdLoaded && eurLoaded && gbpLoaded;
   })
   const showErrors = ref(false);

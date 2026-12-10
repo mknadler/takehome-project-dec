@@ -1,12 +1,11 @@
 <script setup lang="ts">
 	import { storeToRefs } from 'pinia';
-	import { ref } from 'vue';
 	import { useInvestmentRatioStore } from '@/stores/investmentRatioStore'
 	const investmentRatioStore = useInvestmentRatioStore();
 	const { ratio } = storeToRefs(investmentRatioStore);
 
 	const handleChangeBtc = (e: InputEvent) => {
-		let eventTarget = (e.target as HTMLInputElement);
+		const eventTarget = (e.target as HTMLInputElement);
 		if (!eventTarget) return;
 		let val = +(eventTarget.value)
 		if (val > 100) val = 100
@@ -15,7 +14,7 @@
 		eventTarget.value = String(val);
 	}
 	const handleChangeEth = (e: InputEvent) => {
-		let eventTarget = (e.target as HTMLInputElement);
+		const eventTarget = (e.target as HTMLInputElement);
 		if (!eventTarget) return;
 		let val = +(eventTarget.value)
 		if (val > 100) val = 100

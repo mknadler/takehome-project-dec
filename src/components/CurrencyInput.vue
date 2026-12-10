@@ -1,12 +1,12 @@
 <script setup lang="ts">
-  import { ref, computed } from 'vue'
+  import { computed } from 'vue'
   import { storeToRefs } from 'pinia'
   import { useCurrencyTypeStore } from '@/stores/currencyTypeStore'
   import { useInvestableQuantityStore } from '@/stores/investableQuantityStore'
 
   const currencyTypeStore = useCurrencyTypeStore()
   const investableQuantityStore = useInvestableQuantityStore()
-  const { currencyOptions, selectedCurrency } = storeToRefs(currencyTypeStore)
+  const { selectedCurrency } = storeToRefs(currencyTypeStore)
   const { amount } = storeToRefs(investableQuantityStore)
 
   const displayedAmount = computed(() => {
@@ -21,19 +21,20 @@
   // reckoning as a user setting about how you want to display currency-related numbers.
   const handleValueChange = (e: KeyboardEvent | FocusEvent) => {
   	const target = e.target as HTMLInputElement;
-    let initialValue = target.value;
+    const initialValue = target.value;
     let centsDivisor = 1;
     // Check for decimals or commas (e.g. cents, eurocents, anglocents (aka pence))
-    if (initialValue.length >= 4 && initialValue.at(-3)?.match(/[\.,]/)) {
+    if (initialValue.length >= 4 && initialValue.at(-3)?.match(/[.,]/)) {
     	centsDivisor = 100;
     }
     // Catch "I have 50.000,5 dollars", too
-    if (initialValue.length >= 3 && initialValue.at(-2)?.match(/[\.,]/)) {
+    if (initialValue.length >= 3 && initialValue.at(-2)?.match(/[.,]/)) {
     	centsDivisor = 10;
     }
-    let parsedVal: any = initialValue.replace(/\D/g, '');
-    parsedVal = parsedVal / centsDivisor;
-    amount.value = +parsedVal;
+    const strippedVal: string = initialValue.replace(/\D/g, '');
+    const strippedValAsNum: number = +strippedVal;
+    const updatedVal = strippedValAsNum / centsDivisor;
+    amount.value = updatedVal;
   }
 
   // Disallow users from claiming they have 1a23čkę dollars
@@ -42,7 +43,7 @@
 
     const digits = /\d/;
     // euro number format can be like `1 500,45` or `1.500,45` or a few others probably
-    const allowedSeparators = /[\., ]/
+    const allowedSeparators = /[., ]/
 
     if (!e.data?.match(digits) && !e.data?.match(allowedSeparators)) { 
       e.preventDefault(); 

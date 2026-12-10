@@ -1,5 +1,4 @@
-import { defineQuery, defineQueryOptions, useQuery } from '@pinia/colada'
-import { ref } from 'vue'
+import { defineQueryOptions } from '@pinia/colada'
 
 class ApiError extends Error {
   constructor(
