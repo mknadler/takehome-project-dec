@@ -88,7 +88,6 @@
     }
     if (newData?.data.rates['ETH'] !== oldData?.data.rates['ETH']) {
       usdToEth.value = newData.data.rates['ETH']
-      console.log("changed usd eth", newData?.data.rates['ETH'], oldData?.data.rates['ETH'])
     }
     if (newData?.data.rates['BTC'] !== oldData?.data.rates['BTC']) {
       usdToBtc.value = newData.data.rates['BTC']
@@ -125,6 +124,7 @@
 </script>
 
 <template>
+  <h2>What do you want to invest?</h2>
   <InvestableInputGroup></InvestableInputGroup>
   <InvestmentSlider></InvestmentSlider>
       to ETH: {{usdToEth}}, dollars per ETH: {{(1/usdToEth).toFixed(2)}}<br/> 

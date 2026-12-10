@@ -16,17 +16,25 @@
   	return new Intl.NumberFormat("en-US", { currency: selectedCurrency.value}).format(amount.value)
   })
 
+
+  // This is the single part of the project that has the most bugs that I'm aware of;
+  // mostly around edge case handling that I simply don't have the time on this takehome to address
+  // It mostly handles cents well, but can get snagged on some complexities of non-US formatting that
+  // I imagine in the real world are best served by having, as mentioned with displayedAmount, some sort of
+  // reckoning as a user setting about how you want to display currency-related numbers.
   const handleValueChange = (e) => {
     let initialValue = e.srcElement.value;
-    let hasCents = false;
+    let centsDivisor = 1;
     // Check for decimals or commas (e.g. cents, eurocents, anglocents (aka pence))
     if (initialValue.length >= 4 && initialValue.at(-3).match(/[\.,]/)) {
-    	hasCents = true;
+    	centsDivisor = 100;
+    }
+    // Catch "I have 50.000,5 dollars", too
+    if (initialValue.length >= 3 && initialValue.at(-2).match(/[\.,]/)) {
+    	centsDivisor = 10;
     }
     let parsedVal = initialValue.replace(/\D/g, '');
-    if (hasCents) {
-    	parsedVal = +parsedVal/100;
-    }
+    parsedVal = +parsedVal / centsDivisor;
     amount.value = parsedVal;
   }
 
@@ -52,6 +60,7 @@
       inputmode="decimal"
       :value="displayedAmount"
       @blur="handleValueChange"
+      @keydown.enter="handleValueChange"
       @beforeinput="handleValueAttemptedChange"
     />
   </label>

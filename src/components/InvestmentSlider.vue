@@ -22,8 +22,7 @@
 	}
 </script>
 <template>
-	<span>How do you want to split your investment?</span>
-	ratio: {{ratio}}
+	<h2>How do you want to split your investment?</h2>
 	<div class="investment-slider-group">
 		<div class="investment-slider-group__numbers">
 			<label>
