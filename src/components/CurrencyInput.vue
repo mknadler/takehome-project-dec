@@ -63,7 +63,23 @@
     margin: 1rem 0;
     flex-direction: column;
   }
+  span {
+ 		font-style: italic;
+ 		opacity: .85;
+ 		cursor: pointer;
+  }
   input {
   	height: var(--input-height);
+  	appearance: none;
+  	-webkit-appearance: none;
+  	height: 3rem;
+  	font-size: 18px;
+  	font-family: "Iosevka";
+  	padding-left: .5rem;
+  	border: 2px solid var(--color-border);
+  	border-top-right-radius: 4px;
+  	border-bottom-right-radius: 4px;
+  	border-left: 1px;
+  	cursor: pointer;
   }
 </style>

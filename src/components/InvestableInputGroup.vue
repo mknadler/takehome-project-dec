@@ -5,8 +5,8 @@
 
 <template>
   <div class="investable-input-group">
-    <CurrencyInput></CurrencyInput>
     <CurrencyDropdown></CurrencyDropdown>
+    <CurrencyInput></CurrencyInput>
   </div>
 </template>
 

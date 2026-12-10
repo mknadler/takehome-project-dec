@@ -1,5 +1,5 @@
 {
-  "name": "justworks-takehome",
+  "name": "calculator-takehome",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -17,7 +17,7 @@
     "format": "prettier --write --experimental-cli src/"
   },
   "dependencies": {
-    "@fontsource/iosevka-charon-mono": "^5.3.1",
+    "@fontsource/iosevka": "^5.3.1",
     "@pinia/colada": "^2.0.1",
     "@pinia/colada-plugin-auto-refetch": "^0.2.7",
     "pinia": "^4.0.3",

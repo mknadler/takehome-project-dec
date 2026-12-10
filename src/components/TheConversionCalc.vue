@@ -125,31 +125,6 @@
 </script>
 
 <template>
-
-  <div class="visually-hidden">
-    Updated at: {{ usdUpdatedForDisplay }}
-    status: {{ usdRateStatus }}
-    {{ gbpRateStatus }} {{ eurRateStatus }}
-
-    <h2>USD</h2>
-    Updated at: {{usdUpdatedForDisplay}}<br/>
-    to ETH: {{usdToEth}}, dollars per ETH: {{(1/usdToEth).toFixed(2)}}<br/> 
-    to BTC: {{usdToBtc}}, dollars per Btc: {{(1/usdToBtc).toFixed(2)}}<br/>
-
-    with {{amount}}: {{(amount * .7 * usdToBtc).toFixed(5)}} btc, {{(amount * .3 * usdToEth).toFixed(5)}} eth 
-
-    <h2>EUR</h2>
-    Updated at: {{eurUpdatedForDisplay}}<br/>
-    to ETH: {{eurToEth}}<br/>
-    to BTC: {{eurToBtc}}<br/>
-
-    <h2>GBP</h2>
-    Updated at: {{gbpUpdatedForDisplay}}<br/>
-    to ETH: {{gbpToEth}}<br/>
-    to BTC: {{gbpToBtc}}<br/>
-
-    amt: {{ amount }}
-  </div>
   <InvestableInputGroup></InvestableInputGroup>
   <InvestmentSlider></InvestmentSlider>
       to ETH: {{usdToEth}}, dollars per ETH: {{(1/usdToEth).toFixed(2)}}<br/> 

@@ -67,17 +67,22 @@
 
 	input[type="number"] {
 		display: block;
+		appearance: none;
 		-webkit-appearance: none;
-		background: gray;
+		background: var(--color-input-bg);
+		border: 2px solid var(--color-border);
+		border-radius: 4px;
 		color: white;
 		border-radius: 4px;
 		height: 3rem;
 		text-align: center;
-		font-size: 18px;
+		font-size: 24px;
+		font-family: "Iosevka";
 	}
+
 	input[type="range"] {
 		inline-size: 100%;
-		block-size: 1.5rem;
+		block-size: 2rem;
 		cursor: pointer;
 	}
 	input[type="range"]:focus-visible {
@@ -91,18 +96,21 @@
 	/* Webkit styles */
 	input[type='range']::-webkit-slider-runnable-track {
 	  -webkit-appearance: none;
-	  height: 3rem;
+	  height: 2rem;
+	  width: 3rem;
 	  border-radius: 0.75rem;
-	  background: #b5d8ff;
+	  background: var(--color-input-bg);
+	  z-index: 2;
 	}
 	input[type=range]::-webkit-slider-thumb {
 	  -webkit-appearance: none;
-	  height: 3rem;
-	  width: 3rem;
-	  border-radius: .75rem;
-	  background: #ffffff;
+	  height: 2.5rem;
+	  width: 2.5rem;
+	  border-radius: 8px;
+	  background: var(--color-accent-2);
 	  cursor: pointer;
-	  margin-top: 0;
+	  margin-top: -.25rem;
+	  z-index: 3;
 	}
 
 	input[type=range]:active::-webkit-slider-thumb {
@@ -114,19 +122,16 @@
 	  -webkit-appearance: none;
 	  height: 3rem;
 	  border-radius: 0.75rem;
-	  background: #b5d8ff;
+	  background: var(--color-input-bg);
+	  z-index: 2;
 	}
-	input[type=range]::-moz-range-progress {
-	  background: #1e3650;
-	  height: 3rem;
-	  border-radius: 0.75rem 0 0 0.75rem;
-	}
+
 	input[type=range]::-moz-range-thumb {
 	  -webkit-appearance: none;
 	  height: 3rem;
 	  width: 3rem;
 	  border-radius: 0.75rem;
-	  background: #ffffff;
+	  background: var(--color-accent-2);
 	  cursor: pointer;
 	  margin-top: -14px; 
 	}
@@ -136,7 +141,7 @@
 	  -webkit-appearance: none;
 	  height: 3rem;
 	  border-radius: 0.75rem;
-	  background: #b5d8ff;
+	  background: var(--color-input-bg);
 	  color: transparent;
 	  border: 0;
 	}
@@ -148,7 +153,7 @@
 	  height: 3rem;
 	  width: 3rem;
 	  border-radius: 0.75rem;
-	  background: #ffffff;
+	  background: var(--color-accent-2);
 	  cursor: pointer;
 	  margin-top: -14px;
 	}

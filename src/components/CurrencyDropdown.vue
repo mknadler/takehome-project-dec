@@ -2,7 +2,6 @@
   import { ref } from 'vue'
   import { storeToRefs } from 'pinia'
   import { useCurrencyTypeStore } from '@/stores/currencyTypeStore'
-  import { useInvestableQuantityStore } from '@/stores/investableQuantityStore'
 
   const currencyTypeStore = useCurrencyTypeStore()
   const { currencyOptions, selectedCurrency } = storeToRefs(currencyTypeStore)
@@ -16,7 +15,7 @@
         v-for="currencyOption in currencyOptions"
         :key="currencyOption.uid"
         :value="currencyOption.value"
-      >{{currencyOption.value}} {{currencyOption.symbol}}</option>
+      >{{currencyOption.symbol}}</option>
     </select>
   </label>
 </template>
@@ -28,6 +27,15 @@
     margin: 1rem 0;
   }
   select {
-    height: var(--input-height);
+    height: 3rem;
+    -webkit-appearance: none;
+    background: var(--color-input-bg);
+    color: var(--text);
+    font-size: 18px;
+    padding: 0 .5rem;
+    border: none;
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+    border: 2px solid var(--color-border);
   }
 </style>
