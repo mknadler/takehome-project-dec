@@ -20,6 +20,12 @@ Some things I skipped for time/scope/I-don't-have-your-data reasons:
   - Locale stuff. I stuck with en-US (but lightly tested with handchanging those locales to e.g. de-DE) and believe it should still work that way. I know how to check browser locale, but thought about how someone on a business trip abroad might be confounded to see their money-related values suddenly look different to what they were used to, and figured in reality this lives as a user preference setting or something like that.
   - The percent number inputs (the ones lashed to the slider) are of `type="number". In an ideal world they would not be number inputs. Considering that I did similar work (wrangling a text input to be fancier) in the "how much money are you investing" input, I skipped these two other ones for time reasons.
 
+
+  Known issues:
+   - [ ] Number input can go out of range if you manually type in a number larger than min/max
+   - [ ] Smallest screens need to go to columns for the results
+   - [ ] Number inputs need to have a minimum of 3 chars width
+
 ## Project Setup
 
 ```sh

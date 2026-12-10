@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { watch, ref, computed } from 'vue'
+  import { watch, ref, computed, onMounted, onUnmounted } from 'vue'
   import { storeToRefs } from 'pinia'
   import { useQuery, useQueryCache } from '@pinia/colada'
   // Stores
@@ -23,11 +23,12 @@
   const { amount } = storeToRefs(investableQuantityStore)
   const { ratio } = storeToRefs(investmentRatioStore);
 
-  const { data: usdRateData, status: usdRateStatus, asyncStatus: usdAsyncStatus } = useQuery(() => rateQuery({ currency: 'usd' }));
-  const { data: eurRateData, status: eurRateStatus, asyncStatus: eurAsyncStatus } = useQuery(() => rateQuery({ currency: 'eur' }));
-  const { data: gbpRateData, status: gbpRateStatus, asyncStatus: gbpAsyncStatus } = useQuery(() => rateQuery({ currency: 'gbp' }));
-
+  // Queries. A good improvement here would be adding some initial or fallback data, maybe.
+  const { data: usdRateData, status: usdRateStatus, asyncStatus: usdAsyncStatus, error: usdError } = useQuery(() => rateQuery({ currency: 'usd' }));
+  const { data: eurRateData, status: eurRateStatus, asyncStatus: eurAsyncStatus, error: eurError } = useQuery(() => rateQuery({ currency: 'eur' }));
+  const { data: gbpRateData, status: gbpRateStatus, asyncStatus: gbpAsyncStatus, error: gbpError } = useQuery(() => rateQuery({ currency: 'gbp' }));
   const queryCache = useQueryCache()
+
   
   interface Rate {
     updatedAt: number;
@@ -82,19 +83,33 @@
     }
   }
   watch(usdRateData, async(newData, oldData) => {
-    updateLocalRatesState('usd', newData, oldData);
+    if (usdError.value) {
+      let cachedData = queryCache.get(['usd-rates']).state.value.data;
+      updateLocalRatesState('usd', cachedData, oldData)
+    } else {
+      updateLocalRatesState('usd', newData, oldData);
+    }
   })
   watch(eurRateData, async(newData, oldData) => {
-    updateLocalRatesState('eur', newData, oldData);
+    if (eurError.value) {
+      let cachedData = queryCache.get(['eur-rates']).state.value.data;
+      updateLocalRatesState('eur', cachedData, oldData)
+    } else {
+      updateLocalRatesState('eur', newData, oldData);
+    }
   })
   watch(gbpRateData, async(newData, oldData) => {
-    updateLocalRatesState('gbp', newData, oldData);
+    if (gbpError.value) {
+      let cachedData = queryCache.get(['gbp-rates']).state.value.data;
+      updateLocalRatesState('gbp', cachedData, oldData)
+    } else {
+      updateLocalRatesState('gbp', newData, oldData);
+    }
   })
-
 
   // Persist selected currency, selected assets, and selected ratio to localstorage
 
-  // I believe this irst one is possibly currently resetting if we add a new currency to the list, 
+  // I believe this first one is possibly currently resetting if we add a new currency to the list, 
   // a good future improvement would be accounting for that in the event that we
   // added, say, yen. That may have only been an issue in the previous version of this bit of code which
   // was using Pinia's mutation.events.
@@ -111,29 +126,50 @@
   const currencyKey = computed(() => {
     return selectedCurrency.value.toLowerCase() as keyof Rates;
   })
+
+  // Error handling and such
+  const allDataReady = computed(() => {
+    let usdLoaded = rates.value.usd.updatedAt && rates.value.usd.toBtc && rates.value.usd.toEth;
+    let eurLoaded = rates.value.eur.updatedAt && rates.value.eur.toBtc && rates.value.eur.toEth;
+    let gbpLoaded = rates.value.gbp.updatedAt && rates.value.gbp.toBtc && rates.value.gbp.toEth;
+    return usdLoaded && eurLoaded && gbpLoaded;
+  })
+  const showErrors = ref(false);
+  let delayTimer;
+  onMounted(() => {
+    delayTimer = setTimeout(() => { showErrors.value = true }, 1000)
+  })
+  onUnmounted(() => {
+    clearTimeout(delayTimer);
+  })
 </script>
 
 <template>
-  <h2>What do you want to invest?</h2>
-  <InvestableInputGroup></InvestableInputGroup>
-  <InvestmentSlider></InvestmentSlider>
-  <h2>How much you should spend on what</h2>
-  <CalculationResults 
-    :toBtc="+rates[currencyKey].toBtc"
-    :toEth="+rates[currencyKey].toEth"
-    :selectedCurrency="selectedCurrency"
-    :ratio="+ratio"
-    :amount="+amount">
-  </CalculationResults>
+  <div v-if="showErrors && !allDataReady">
+    Something went wrong. Please wait.
+  </div>
+  <div v-else>
+    <h2>What do you want to invest?</h2>
+    <InvestableInputGroup></InvestableInputGroup>
+    <InvestmentSlider></InvestmentSlider>
+    <h2>How much you should spend on what</h2>
+    <CalculationResults 
+      :toBtc="+rates[currencyKey].toBtc"
+      :toEth="+rates[currencyKey].toEth"
+      :selectedCurrency="selectedCurrency"
+      :ratio="+ratio"
+      :amount="+amount">
+    </CalculationResults>
 
-  <div v-if="selectedCurrency === 'USD'" class="update-time">
-    Exchange rates last updated on {{ usdUpdatedForDisplay }}
-  </div>
-  <div v-else-if="selectedCurrency === 'EUR'" class="update-time">
-    Exchange rates last updated on {{ eurUpdatedForDisplay }}
-  </div>
-  <div v-else-if="selectedCurrency === 'GBP'" class="update-time">
-    Exchange rates last updated on {{ gbpUpdatedForDisplay }}
+    <div v-if="selectedCurrency === 'USD'" class="update-time">
+      Exchange rates last updated on {{ usdUpdatedForDisplay }}
+    </div>
+    <div v-else-if="selectedCurrency === 'EUR'" class="update-time">
+      Exchange rates last updated on {{ eurUpdatedForDisplay }}
+    </div>
+    <div v-else-if="selectedCurrency === 'GBP'" class="update-time">
+      Exchange rates last updated on {{ gbpUpdatedForDisplay }}
+    </div>
   </div>
 </template>
 
