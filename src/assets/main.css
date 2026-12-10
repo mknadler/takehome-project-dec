@@ -64,6 +64,8 @@ input {
 .form-field {
   display: flex;
   margin-bottom: 1rem;
+  font-size: 18px;
+  font-family: "Iosevka", monospace;
 }
 
 .form-field--labelled {
@@ -75,6 +77,9 @@ input, select {
   transition: outline-color 200ms ease-in-out, border-color 100ms ease-in-out;
   outline: 2px solid transparent;
   cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
   &:hover {
     border-color: var(--color-background);
     border-left-width: 2px;

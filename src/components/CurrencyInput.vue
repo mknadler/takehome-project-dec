@@ -66,23 +66,20 @@
 </template>
 
 <style scoped>
-  .currency-input {
-    display: flex;
-    margin: 1rem 0;
-    flex-direction: column;
+  label {
+    font-family: "Iosevka";
   }
   span {
  		font-style: italic;
  		opacity: .85;
  		cursor: pointer;
+    font-family: "Iosevka", monospace;
   }
   input {
-  	height: var(--input-height);
   	appearance: none;
   	-webkit-appearance: none;
+    font-family: "Iosevka", monospace;
   	height: 3rem;
-  	font-size: 18px;
-  	font-family: "Iosevka";
   	padding-left: .5rem;
   	border: 2px solid var(--color-border);
   	border-top-right-radius: 4px;

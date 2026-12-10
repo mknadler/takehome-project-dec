@@ -35,6 +35,8 @@
     border: none;
     border-top-left-radius: 4px;
     border-bottom-left-radius: 4px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
     border: 2px solid var(--color-border);
   }
 </style>

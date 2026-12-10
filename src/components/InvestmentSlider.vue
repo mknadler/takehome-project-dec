@@ -91,9 +91,9 @@
 	}
 
 	input[type="number"] {
-		display: block;
 		appearance: none;
 		-webkit-appearance: none;
+		display: block;
 		background: var(--color-input-bg);
 		border: 2px solid var(--color-border);
 		color: white;
@@ -102,7 +102,7 @@
 		min-width: 4rem;
 		text-align: center;
 		font-size: 24px;
-		font-family: "Iosevka";
+		font-family: "Iosevka", monospace;
 	}
 
 	input[type="range"] {
