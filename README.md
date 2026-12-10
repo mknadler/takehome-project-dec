@@ -22,9 +22,7 @@ Some things I skipped for time/scope/I-don't-have-your-data reasons:
 
 
   Known issues:
-   - [ ] Number input can go out of range if you manually type in a number larger than min/max
    - [ ] Smallest screens need to go to columns for the results
-   - [ ] Number inputs need to have a minimum of 3 chars width
 
 ## Project Setup
 

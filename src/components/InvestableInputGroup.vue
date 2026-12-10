@@ -13,7 +13,7 @@
 <style scoped>
   .investable-input-group {
     display: flex;
-    margin: 1rem 0;
+    margin: 0;
     align-items: flex-end;
   }
 </style>

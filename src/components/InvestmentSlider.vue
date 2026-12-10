@@ -9,20 +9,19 @@
 		let eventTarget = (e.target as HTMLInputElement);
 		if (!eventTarget) return;
 		let val = +(eventTarget.value)
-		if (eventTarget.value > 100) val = 100
-		if (eventTarget.value < 0) val = 0
+		if (val > 100) val = 100
+		if (val < 0) val = 0
 		ratio.value = val;
+		eventTarget.value = String(val);
 	}
 	const handleChangeEth = (e: InputEvent) => {
 		let eventTarget = (e.target as HTMLInputElement);
 		if (!eventTarget) return;
 		let val = +(eventTarget.value)
-		if (eventTarget.value > 100) val = 100
-		if (eventTarget.value < 0) val = 0
+		if (val > 100) val = 100
+		if (val < 0) val = 0
 		ratio.value = 100 - val;
-	}
-	const handleNumberType = (e: InputEvent) => {
-		console.log("etype")
+		eventTarget.value = String(val);
 	}
 	const handleChangeSlider = (e: InputEvent) => {
 		ratio.value = 100 - +(e.target as HTMLInputElement)?.value;
@@ -98,10 +97,10 @@
 		-webkit-appearance: none;
 		background: var(--color-input-bg);
 		border: 2px solid var(--color-border);
-		border-radius: 4px;
 		color: white;
 		border-radius: 4px;
 		height: 3rem;
+		min-width: 4rem;
 		text-align: center;
 		font-size: 24px;
 		font-family: "Iosevka";

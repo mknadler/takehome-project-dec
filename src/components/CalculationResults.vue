@@ -34,12 +34,15 @@
 	.results {
 		display: flex;
 		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 1rem;
 	}
 	.result {
 		display: flex;
 		flex-direction: column;
-		&.result--eth {
+		&:last-child {
 			align-items: flex-end;
+			flex-grow: 1;
 		}
 	}
 	.result__crypto {
