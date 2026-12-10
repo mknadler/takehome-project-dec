@@ -16,5 +16,4 @@ app.use(PiniaColada, {
 	]
 })
 
-
 app.mount('#app')
