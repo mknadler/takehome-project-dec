@@ -1,13 +1,11 @@
-import { defineQuery, useQuery } from '@pinia/colada'
+import { defineQuery, defineQueryOptions, useQuery } from '@pinia/colada'
 import { ref } from 'vue'
 
-
-// These all could/should be combined via 
-export const useUsdRateQuery = defineQuery(() => {
-  const { state, ...rest } = useQuery({
-    key: ['usd-rates'],
+export const rateQuery = defineQueryOptions(
+  ({currency} : { currency: 'usd' | 'eur' | 'gbp' }) => ({
+    key: [`${currency}-rates`],
     query: () => {
-      return fetch('https://api.coinbase.com/v2/exchange-rates?currency=USD')
+      return fetch(`https://api.coinbase.com/v2/exchange-rates?currency=${currency.toUpperCase()}`)
       .then((res) => {
         if (!res.ok) {
           throw new Error('Failed to fetch rates');
@@ -18,60 +16,6 @@ export const useUsdRateQuery = defineQuery(() => {
         console.log("Error", err)
         throw(err);
       })
-    },
-    autoRefetch: () => {
-
-      return 5_000
-    } 
+    }
   })
-
-  return {
-    ...rest
-  }
-})
-
-export const useEurRateQuery = defineQuery(() => {
-  const { state, ...rest } = useQuery({
-    key: ['eur-rates'],
-    query: () => {
-      return fetch('https://api.coinbase.com/v2/exchange-rates?currency=EUR')
-      .then((res) => {
-        const json = res.json();
-        return json;
-      }).catch((err) => {
-        console.log("Error", err)
-        throw(err);
-      })
-    },
-    autoRefetch: () => {
-      return 5_000
-    } 
-  })
-
-  return {
-    ...rest
-  }
-})
-
-export const useGbpRateQuery = defineQuery(() => {
-  const { state, ...rest } = useQuery({
-    key: ['gbp-rates'],
-    query: () => {
-      return fetch('https://api.coinbase.com/v2/exchange-rates?currency=GBP')
-      .then((res) => {
-        const json = res.json();
-        return json;
-      }).catch((err) => {
-        console.log("Error", err)
-        throw(err);
-      })
-    },
-    autoRefetch: () => {
-      return 5_000
-    } 
-  })
-
-  return {
-    ...rest
-  }
-})
+)

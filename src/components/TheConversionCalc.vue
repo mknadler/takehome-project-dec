@@ -7,7 +7,7 @@
   import { useInvestableQuantityStore } from '@/stores/investableQuantityStore' 
   import { useInvestmentRatioStore } from '@/stores/investmentRatioStore'
   // Queries
-  import { useUsdRateQuery, useEurRateQuery, useGbpRateQuery } from '@/queries/rates';
+  import { rateQuery } from '@/queries/rates';
   // Components
   import InvestableInputGroup from '@/components/InvestableInputGroup.vue'
   import InvestmentSlider from '@/components/InvestmentSlider.vue'
@@ -23,10 +23,10 @@
   const { amount } = storeToRefs(investableQuantityStore)
   const { ratio } = storeToRefs(investmentRatioStore);
 
-  // Query initialization
-  const { data: usdRateData, status: usdRateStatus, asyncStatus: usdAsyncStatus } = useUsdRateQuery()
-  const { data: eurRateData, status: eurRateStatus, asyncStatus: eurAsyncStatus } = useEurRateQuery()
-  const { data: gbpRateData, status: gbpRateStatus, asyncStatus: gbpAsyncStatus } = useGbpRateQuery()
+  const { data: usdRateData, status: usdRateStatus, asyncStatus: usdAsyncStatus } = useQuery(() => rateQuery({ currency: 'usd' }));
+  const { data: eurRateData, status: eurRateStatus, asyncStatus: eurAsyncStatus } = useQuery(() => rateQuery({ currency: 'eur' }));
+  const { data: gbpRateData, status: gbpRateStatus, asyncStatus: gbpAsyncStatus } = useQuery(() => rateQuery({ currency: 'gbp' }));
+
   const queryCache = useQueryCache()
   
   interface Rate {
